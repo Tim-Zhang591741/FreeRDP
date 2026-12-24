@@ -736,9 +736,10 @@ static BOOL rdpgfx_get_caps(RDPGFX_PLUGIN* gfx, RDPGFX_CAPS_ADVERTISE_PDU* ppdu,
 				return FALSE;
 			capsSet->version = RDPGFX_CAPVERSION_FRDP_1;
 			capsSet->length = 0x4;
+			capsSet->flags = caps10Flags;
 
 			if (freerdp_codec_supported(context, FREERDP_CODEC_AV1_I444, FALSE))
-				capsSet->flags = caps10Flags | RDPGFX_CAPS_FLAG_AV1_I444_SUPPORTED;
+				capsSet->flags |= RDPGFX_CAPS_FLAG_AV1_I444_SUPPORTED;
 			else
 				capsSet->flags |= RDPGFX_CAPS_FLAG_AV1_I444_DISABLED;
 
